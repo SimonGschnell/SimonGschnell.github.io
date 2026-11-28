@@ -226,7 +226,7 @@ section { scroll-margin-top: 2rem; margin-bottom: clamp(5rem, 10vw, 8rem); }
   position: relative; display: flex; flex-direction: column;
   padding: 1.6rem; border-radius: var(--radius);
   background: var(--ridge); border: 1px solid var(--line);
-  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  transition: border-color 0.3s var(--ease);
 }
 .project.featured {
   grid-column: 1 / -1;
@@ -240,10 +240,9 @@ section { scroll-margin-top: 2rem; margin-bottom: clamp(5rem, 10vw, 8rem); }
 .kicker { font: 600 0.68rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.8rem; }
 .project h3 { font: 700 var(--step-2)/1.2 var(--display); letter-spacing: -0.015em; margin-bottom: 0.6rem; }
 .project h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.arrow { display: inline-block; color: var(--sage); transition: transform 0.25s var(--ease); }
+.arrow { display: inline-block; color: var(--sage); }
 .project .tags { margin-top: auto; padding-top: 1.25rem; }
-.project:hover { transform: translateY(-3px); border-color: rgb(143 184 169 / 0.5); background-color: var(--ridge-hi); }
-.project:hover .arrow { transform: translate(3px, -3px); }
+.project:hover { border-color: rgb(143 184 169 / 0.5); }
 .project:has(a:focus-visible) { outline: 2px solid var(--sage); outline-offset: 3px; }
 .project a:focus-visible { outline: none; }
 .more { margin-top: 1.5rem; }
