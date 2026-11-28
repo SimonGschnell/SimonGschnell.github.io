@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Simon Gschnell | Software Engineer</title>
   <meta name="description" content="Portfolio of Simon Gschnell, software engineer in Austria: projects, skills, experience and education.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c111c">
   <!-- Link preview shown by LinkedIn, chat apps and others. Addresses must be absolute. -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://simongschnell.github.io/">
@@ -16,132 +18,161 @@
   <meta property="og:image:alt" content="Simon Gschnell on a mountain top at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script>
-    // Runs before the page paints, so a saved theme does not flash.
+    // Runs before the page paints, so script-only controls do not jump in late.
     document.documentElement.classList.add("js");
-    try {
-      const saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-    } catch (e) { /* storage can be blocked; the system theme still applies */ }
   </script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="spotlight" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="#top">Simon Gschnell</a>
-      <button class="nav-toggle js-only" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#posts">Posts</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="theme-toggle js-only" type="button">Theme</button>
-    </div>
-  </header>
+  <div class="shell">
+    <!-- Left: who I am and where to go. Stays in view on wide screens. -->
+    <header class="panel">
+      <div class="panel-top">
+        <div class="identity">
+          <img class="avatar" src="assets/avatar.jpg" width="320" height="320" alt="Portrait of Simon Gschnell">
+          <p class="route" aria-label="From Bolzano to Vienna">
+            <span>46.50°N Bolzano</span>
+            <span class="route-line" aria-hidden="true"></span>
+            <span>48.21°N Vienna</span>
+          </p>
+        </div>
 
-  <main id="main">
-    <section id="top" class="hero">
-      <div class="container hero-inner">
-        <div>
-        <p class="eyebrow">Hello, I'm</p>
-        <h1>Simon Gschnell</h1>
-        <p class="role">Software Engineer</p>
-        <p class="lead">I have six years of development experience, pick up new tech stacks quickly and enjoy building software as part of a team.</p>
-        <div class="actions">
-          <a class="button primary" href="#projects">View my projects</a>
-          <a class="button" href="#contact">Get in touch</a>
-        </div>
-        </div>
-        <img class="portrait" src="assets/simon-gschnell.jpg" width="720" height="900"
-             alt="Simon Gschnell on a mountain top above a lake and valley at sunset">
+        <h1>Simon<br>Gschnell</h1>
+        <p class="role">Software Engineer at Tricentis</p>
+        <p class="tagline">Six years of building software. I pick up new tech stacks quickly and do my best work with a team that talks things through.</p>
+
+        <nav class="toc" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#posts">Posts</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
-    </section>
 
-    <section id="about">
-      <div class="container">
-        <h2>About</h2>
-        <p>I'm a software engineer with six years of development experience, a bachelor's degree in Computer Science and a master's degree in Software Engineering &amp; IoT. I was born in South Tyrol and now live in Austria.</p>
-        <p>I adapt quickly to new roles and unfamiliar tech stacks. I believe in continuous learning, so I keep sharpening my skills through side projects and practice.</p>
-        <p>I do my best work in a collaborative team where people share ideas and help each other, and I love discussing technical topics and debating which technical direction to take. To me, communication is the hardest part of software engineering, so I bring many soft skills to the table and work on my communication whenever I can. With AI, writing precise specifications matters more than ever, and good team communication is at the core of that.</p>
-        <h3 class="subheading">Spoken languages</h3>
-        <ul class="tags">
-          <li>German (fluent)</li>
-          <li>Italian (fluent)</li>
-          <li>English (fluent)</li>
-        </ul>
-      </div>
-    </section>
+      <ul class="links">
+        <li><a href="#contact">Email</a></li>
+        <li><a href="https://github.com/SimonGschnell">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/simon-gschnell-a6738b19a/">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </header>
 
-    <section id="skills">
-      <div class="container">
-        <h2>Skills</h2>
-        <div class="card stack-card">
-          <h3>Tech Stack</h3>
-          <dl class="stack">
-            <dt>Backend</dt>
-            <dd><ul class="tags"><li>C#</li><li>.NET</li><li>JavaScript</li><li>Python</li></ul></dd>
-            <dt>Frontend</dt>
-            <dd><ul class="tags"><li>JavaScript</li><li>Vue.js</li><li>React</li><li>Angular</li></ul></dd>
-            <dt>Databases</dt>
-            <dd><ul class="tags"><li>PostgreSQL</li><li>MySQL</li></ul></dd>
-            <dt>Cloud</dt>
-            <dd><ul class="tags"><li>Microsoft Azure</li></ul></dd>
-            <dt>Containers &amp; Orchestration</dt>
-            <dd><ul class="tags"><li>Docker</li><li>Docker Compose</li><li>Kubernetes</li></ul></dd>
-            <dt>Also familiar with</dt>
-            <dd><ul class="tags"><li>C++</li><li>Rust</li></ul></dd>
-          </dl>
+    <!-- Right: the record. -->
+    <main id="main">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title" class="label">About</h2>
+        <figure class="banner">
+          <img src="assets/link-preview.jpg" width="1200" height="630" alt="Simon Gschnell on a mountain top at sunset, with a valley and lake below" loading="lazy">
+        </figure>
+        <div class="prose">
+          <p class="lead">I'm a software engineer with six years of development experience, a bachelor's degree in Computer Science and a master's degree in Software Engineering &amp; IoT. I was born in South Tyrol and now live in Austria.</p>
+          <p>I adapt quickly to new roles and unfamiliar tech stacks. I believe in continuous learning, so I keep sharpening my skills through side projects and practice.</p>
+          <p>I do my best work in a collaborative team where people share ideas and help each other, and I love discussing technical topics and debating which technical direction to take. To me, communication is the hardest part of software engineering, so I bring many soft skills to the table and work on my communication whenever I can. With AI, writing precise specifications matters more than ever, and good team communication is at the core of that.</p>
         </div>
+        <dl class="facts">
+          <div><dt>Languages</dt><dd>German, Italian, English</dd><dd class="note">All fluent</dd></div>
+          <div><dt>Based in</dt><dd>Vienna, Austria</dd><dd class="note">From South Tyrol</dd></div>
+          <div><dt>Focus</dt><dd>Backend &amp; AI-assisted development</dd><dd class="note">C#, .NET, agents</dd></div>
+        </dl>
+      </section>
 
-        <div class="grid skill-areas">
-          <article class="card wide">
-            <h3>AI-Assisted &amp; Agentic Development</h3>
-            <p>As my team's AI champion, I'm responsible for our AI skills and usage, including how we apply AI in development and pull request reviews, and how to optimize those workflows. I understand agent loops, different model types and code mode (where a model combines multiple tool calls through deterministic code), and I've built my own agent. I also worked on an MCP (Model Context Protocol) server for an internal application, evaluating how to design tools that agents can use with little friction.</p>
-          </article>
-          <article class="card">
-            <h3>Software Architecture &amp; Distributed Systems</h3>
-            <p>I'm familiar with layered and hexagonal architecture, modular monoliths, microservices and backends for frontends, and with REST, GraphQL and gRPC/Protobuf. I understand the trade-offs behind distributed data: availability vs. consistency, quorums, replication, consistent hashing, and storage structures such as B-trees, SSTables and Bloom filters.</p>
-          </article>
-          <article class="card">
-            <h3>Code Quality &amp; Refactoring</h3>
-            <p>I helped shape the data flow of a reporting microservice and refactored several of its components to make new features easier to add. I've practiced refactoring and test-driven development hands-on at conferences.</p>
-          </article>
-          <article class="card">
-            <h3>CI/CD &amp; Delivery</h3>
-            <p>I worked on CI and deployment for a reporting feature, with experience in feature flags. When outdated services in our dev environment made errors hard to trace, I added commit identifiers to Docker images and built an AI workflow that shows whether each repository is in sync with what's deployed. This made pipeline problems visible, led to faster pipeline fixes and reduced time lost to debugging.</p>
-          </article>
-          <article class="card">
-            <h3>Collaboration &amp; Knowledge Sharing</h3>
-            <p>I've worked with development teams across different services. I also held a company learning hour on event-driven architecture, covering decoupling and its trade-offs, CloudEvents, anti-corruption layers, distributed tracing and hexagonal architecture.</p>
-          </article>
-        </div>
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title" class="label">Experience</h2>
+        <ol class="entries">
+          <li class="entry">
+            <p class="when">2025 — Present</p>
+            <div class="entry-body">
+              <h3>Software Engineer <span class="at">· Tricentis</span></h3>
+              <p class="where">Vienna · On-premise and reporting microservice team</p>
+              <ul class="points">
+                <li>AI champion for the team: driving its AI-first transformation, introducing agentic development and AI in pull request reviews, and sharing knowledge.</li>
+                <li>Worked on an MCP server for an internal application, designing tools that agents can use with little friction.</li>
+                <li>Helped shape the data flow of the reporting microservice, refactored its components and held a learning hour on event-driven architecture.</li>
+                <li>Added commit identifiers to Docker images and built an AI workflow showing whether each repository is in sync with what's deployed, after outdated services made errors in the dev environment hard to trace. This made pipeline problems visible, led to faster fixes and reduced time lost to debugging.</li>
+              </ul>
+              <ul class="tags"><li>Agentic AI</li><li>MCP</li><li>Microservices</li><li>Docker</li><li>CI/CD</li></ul>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="when">2023 — 2025</p>
+            <div class="entry-body">
+              <h3>Full-stack Developer <span class="at">· FH Technikum Wien</span></h3>
+              <p class="where">Vienna</p>
+              <ul class="points">
+                <li>Worked on FH Complete, the university's open-source campus management software.</li>
+                <li>Built user interfaces with Vue.js.</li>
+                <li>Worked on backend features, APIs and SQL databases.</li>
+              </ul>
+              <ul class="tags"><li>Vue.js</li><li>APIs</li><li>SQL</li></ul>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="when">2022 — 2023</p>
+            <div class="entry-body">
+              <h3>Computer Science Teacher <span class="at">· Technische Fachoberschule Max Valier</span></h3>
+              <p class="where">Bolzano</p>
+              <ul class="points">
+                <li>Taught programming in Java, C# and C.</li>
+                <li>Taught students automated testing.</li>
+              </ul>
+              <ul class="tags"><li>Java</li><li>C#</li><li>C</li><li>Testing</li></ul>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="when">2020 — 2022</p>
+            <div class="entry-body">
+              <h3>Full-stack Developer <span class="at">· Yanovis</span></h3>
+              <p class="where">Bolzano · Part-time, alongside my bachelor's degree</p>
+              <ul class="points">
+                <li>Built backend features and APIs with C# and ASP.NET.</li>
+                <li>Continued frontend development with Vue.js.</li>
+              </ul>
+              <ul class="tags"><li>C#</li><li>ASP.NET</li><li>Vue.js</li></ul>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="when">2019 — 2020</p>
+            <div class="entry-body">
+              <h3>Frontend Developer <span class="at">· Yanovis</span></h3>
+              <p class="where">Bolzano</p>
+              <ul class="points">
+                <li>Built reusable Vue.js components.</li>
+                <li>Connected user interfaces to backend services.</li>
+              </ul>
+              <ul class="tags"><li>Vue.js</li><li>CSS</li></ul>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="when">2018 — 2019</p>
+            <div class="entry-body">
+              <h3>Application Support Specialist <span class="at">· GRUBER Logistics</span></h3>
+              <p class="where">Ora, South Tyrol · ERP application support</p>
+              <ul class="points">
+                <li>Used SQL to investigate and fix data problems.</li>
+                <li>Trained users and wrote guides.</li>
+                <li>Took on small development tasks such as reports, scripts and customisations.</li>
+              </ul>
+              <ul class="tags"><li>SQL</li><li>ERP</li></ul>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-        <h3 class="reading-title">Reading</h3>
-        <ul class="tags">
-          <li>Clean Code</li>
-          <li>Refactoring</li>
-          <li>Design Patterns</li>
-          <li>System Design Interview</li>
-          <li>Designing Data-Intensive Applications</li>
-          <li>Fundamentals of Software Architecture</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <h2>Projects</h2>
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title" class="label">Projects</h2>
 
         <!-- Each data-filter value matches a word in a project's data-tags. -->
-        <div class="filters js-only" role="group" aria-label="Filter projects">
+        <div class="filters js-only" role="group" aria-label="Filter projects by language">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="csharp" aria-pressed="false">C#</button>
           <button type="button" data-filter="cpp" aria-pressed="false">C++</button>
@@ -149,220 +180,182 @@
         </div>
         <p id="filter-status" class="visually-hidden" role="status"></p>
 
-        <div class="grid">
-          <article class="card project featured" data-tags="csharp">
-            <h3>Agentic Expense Tracker</h3>
+        <div class="projects">
+          <article class="project featured" data-tags="csharp">
+            <p class="kicker">AI agent</p>
+            <h3><a href="https://github.com/SimonGschnell/AgenticExpenseTracker">Agentic Expense Tracker <span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>An ASP.NET Core API that turns a photo of a receipt into recorded expenses. My own agent library lets a model, served through Ollama, read the receipt and call tools that save the expense and its items.</p>
-            <ul class="tags">
-              <li>C#</li>
-              <li>.NET 8</li>
-              <li>Ollama</li>
-              <li>Entity Framework Core</li>
-              <li>xUnit</li>
-            </ul>
-            <a href="https://github.com/SimonGschnell/AgenticExpenseTracker" aria-label="View code for Agentic Expense Tracker">View code</a>
+            <ul class="tags"><li>C#</li><li>.NET 8</li><li>Ollama</li><li>Entity Framework Core</li><li>xUnit</li></ul>
           </article>
-          <article class="card project" data-tags="csharp">
-            <h3>Consistent Hashing</h3>
+          <article class="project" data-tags="csharp">
+            <p class="kicker">Distributed systems</p>
+            <h3><a href="https://github.com/SimonGschnell/ConsistentHashing">Consistent Hashing <span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>A consistent hashing ring for horizontally scaled cache servers, using virtual nodes. A demo measures how evenly keys spread and how many move when a server is added.</p>
-            <ul class="tags">
-              <li>C#</li>
-              <li>.NET 8</li>
-              <li>NUnit</li>
-            </ul>
-            <a href="https://github.com/SimonGschnell/ConsistentHashing" aria-label="View code for Consistent Hashing">View code</a>
+            <ul class="tags"><li>C#</li><li>.NET 8</li><li>NUnit</li></ul>
           </article>
-          <article class="card project" data-tags="rust">
-            <h3>Chess Backend</h3>
+          <article class="project" data-tags="rust">
+            <p class="kicker">Web API</p>
+            <h3><a href="https://github.com/SimonGschnell/chess_backend">Chess Backend <span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>A web API for playing chess with friends. It validates moves, shows where a piece can go, detects check and checkmate, and stores the game in a database.</p>
-            <ul class="tags">
-              <li>Rust</li>
-              <li>Actix Web</li>
-              <li>SQLite</li>
-              <li>Docker</li>
-            </ul>
-            <a href="https://github.com/SimonGschnell/chess_backend" aria-label="View code for Chess Backend">View code</a>
+            <ul class="tags"><li>Rust</li><li>Actix Web</li><li>SQLite</li><li>Docker</li></ul>
           </article>
-          <article class="card project" data-tags="cpp">
-            <h3>Pokémon Typing Game</h3>
+          <article class="project" data-tags="cpp">
+            <p class="kicker">Game</p>
+            <h3><a href="https://github.com/SimonGschnell/typing-game">Pokémon Typing Game <span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>A 2D typing game that loads Pokémon names and artwork from PokéAPI in the background and uses the observer pattern to react to what you type.</p>
-            <ul class="tags">
-              <li>C++</li>
-              <li>SFML</li>
-              <li>CMake</li>
-            </ul>
-            <a href="https://github.com/SimonGschnell/typing-game" aria-label="View code for Pokémon Typing Game">View code</a>
+            <ul class="tags"><li>C++</li><li>SFML</li><li>CMake</li></ul>
           </article>
-          <article class="card project" data-tags="csharp">
-            <h3>Conway's Game of Life</h3>
+          <article class="project" data-tags="csharp">
+            <p class="kicker">Test-driven development</p>
+            <h3><a href="https://github.com/SimonGschnell/GDCR-2025-conway-s-game-of-life">Conway's Game of Life <span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>The rules of Conway's cellular automaton, written as test-driven development practice in the code retreat format.</p>
-            <ul class="tags">
-              <li>C#</li>
-              <li>.NET</li>
-              <li>TDD</li>
-            </ul>
-            <a href="https://github.com/SimonGschnell/GDCR-2025-conway-s-game-of-life" aria-label="View code for Conway's Game of Life">View code</a>
+            <ul class="tags"><li>C#</li><li>.NET</li><li>TDD</li></ul>
           </article>
         </div>
-      </div>
-    </section>
+        <p class="more"><a href="https://github.com/SimonGschnell?tab=repositories">All repositories on GitHub <span aria-hidden="true">↗</span></a></p>
+      </section>
 
-    <section id="experience">
-      <div class="container">
-        <h2>Experience</h2>
-        <ol class="timeline">
-          <li>
-            <p class="period">2025 – Present</p>
-            <h3>Software Engineer · Tricentis</h3>
-            <p>Vienna. On-premise and reporting microservice team.</p>
-            <ul>
-              <li>AI champion for the team: driving its AI-first transformation, introducing agentic development and AI in pull request reviews, and sharing knowledge.</li>
-              <li>Worked on an MCP server for an internal application, designing tools that agents can use with little friction.</li>
-              <li>Helped shape the data flow of the reporting microservice, refactored its components and held a learning hour on event-driven architecture.</li>
-              <li>Added commit identifiers to Docker images and built an AI workflow showing whether each repository is in sync with what's deployed, after outdated services made errors in the dev environment hard to trace. This made pipeline problems visible, led to faster fixes and reduced time lost to debugging.</li>
-            </ul>
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title" class="label">Skills</h2>
+
+        <dl class="stack">
+          <div><dt>Backend</dt><dd><ul class="tags"><li>C#</li><li>.NET</li><li>JavaScript</li><li>Python</li></ul></dd></div>
+          <div><dt>Frontend</dt><dd><ul class="tags"><li>JavaScript</li><li>Vue.js</li><li>React</li><li>Angular</li></ul></dd></div>
+          <div><dt>Databases</dt><dd><ul class="tags"><li>PostgreSQL</li><li>MySQL</li></ul></dd></div>
+          <div><dt>Cloud</dt><dd><ul class="tags"><li>Microsoft Azure</li></ul></dd></div>
+          <div><dt>Containers &amp; Orchestration</dt><dd><ul class="tags"><li>Docker</li><li>Docker Compose</li><li>Kubernetes</li></ul></dd></div>
+          <div><dt>Also familiar with</dt><dd><ul class="tags"><li>C++</li><li>Rust</li></ul></dd></div>
+        </dl>
+
+        <div class="areas">
+          <article class="area area-lead">
+            <h3>AI-Assisted &amp; Agentic Development</h3>
+            <p>As my team's AI champion, I'm responsible for our AI skills and usage, including how we apply AI in development and pull request reviews, and how to optimize those workflows. I understand agent loops, different model types and code mode (where a model combines multiple tool calls through deterministic code), and I've built my own agent. I also worked on an MCP (Model Context Protocol) server for an internal application, evaluating how to design tools that agents can use with little friction.</p>
+          </article>
+          <article class="area">
+            <h3>Software Architecture &amp; Distributed Systems</h3>
+            <p>I'm familiar with layered and hexagonal architecture, modular monoliths, microservices and backends for frontends, and with REST, GraphQL and gRPC/Protobuf. I understand the trade-offs behind distributed data: availability vs. consistency, quorums, replication, consistent hashing, and storage structures such as B-trees, SSTables and Bloom filters.</p>
+          </article>
+          <article class="area">
+            <h3>Code Quality &amp; Refactoring</h3>
+            <p>I helped shape the data flow of a reporting microservice and refactored several of its components to make new features easier to add. I've practiced refactoring and test-driven development hands-on at conferences.</p>
+          </article>
+          <article class="area">
+            <h3>CI/CD &amp; Delivery</h3>
+            <p>I worked on CI and deployment for a reporting feature, with experience in feature flags. When outdated services in our dev environment made errors hard to trace, I added commit identifiers to Docker images and built an AI workflow that shows whether each repository is in sync with what's deployed. This made pipeline problems visible, led to faster pipeline fixes and reduced time lost to debugging.</p>
+          </article>
+          <article class="area">
+            <h3>Collaboration &amp; Knowledge Sharing</h3>
+            <p>I've worked with development teams across different services. I also held a company learning hour on event-driven architecture, covering decoupling and its trade-offs, CloudEvents, anti-corruption layers, distributed tracing and hexagonal architecture.</p>
+          </article>
+        </div>
+
+        <div class="shelf">
+          <h3 class="sub">On my bookshelf</h3>
+          <ul class="books">
+            <li>Clean Code</li>
+            <li>Refactoring</li>
+            <li>Design Patterns</li>
+            <li>System Design Interview</li>
+            <li>Designing Data-Intensive Applications</li>
+            <li>Fundamentals of Software Architecture</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title" class="label">Education</h2>
+        <ol class="entries">
+          <li class="entry">
+            <p class="when">2023 — 2025</p>
+            <div class="entry-body">
+              <h3>Master's degree, Software Engineering &amp; IoT</h3>
+              <p class="where">FH Technikum Wien</p>
+              <p class="badge">Graduated with distinction · 110/110</p>
+            </div>
           </li>
-          <li>
-            <p class="period">2023 – 2025</p>
-            <h3>Full-stack Developer · FH Technikum Wien</h3>
-            <p>Vienna.</p>
-            <ul>
-              <li>Worked on FH Complete, the university's open-source campus management software.</li>
-              <li>Built user interfaces with Vue.js.</li>
-              <li>Worked on backend features, APIs and SQL databases.</li>
-            </ul>
-          </li>
-          <li>
-            <p class="period">2022 – 2023</p>
-            <h3>Computer Science Teacher · Technische Fachoberschule Max Valier</h3>
-            <p>Bolzano.</p>
-            <ul>
-              <li>Taught programming in Java, C# and C.</li>
-              <li>Taught students automated testing.</li>
-            </ul>
-          </li>
-          <li>
-            <p class="period">2020 – 2022</p>
-            <h3>Full-stack Developer (part-time) · Yanovis</h3>
-            <p>Bolzano. Alongside my bachelor's degree.</p>
-            <ul>
-              <li>Built backend features and APIs with C# and ASP.NET.</li>
-              <li>Continued frontend development with Vue.js.</li>
-            </ul>
-          </li>
-          <li>
-            <p class="period">2019 – 2020</p>
-            <h3>Frontend Developer · Yanovis</h3>
-            <p>Bolzano.</p>
-            <ul>
-              <li>Built reusable Vue.js components.</li>
-              <li>Connected user interfaces to backend services.</li>
-            </ul>
-          </li>
-          <li>
-            <p class="period">2018 – 2019</p>
-            <h3>Application Support Specialist · GRUBER Logistics</h3>
-            <p>Ora, South Tyrol. ERP application support.</p>
-            <ul>
-              <li>Used SQL to investigate and fix data problems.</li>
-              <li>Trained users and wrote guides.</li>
-              <li>Took on small development tasks such as reports, scripts and customisations.</li>
-            </ul>
+          <li class="entry">
+            <p class="when">2019 — 2022</p>
+            <div class="entry-body">
+              <h3>Bachelor's degree, Computer Science</h3>
+              <p class="where">Free University of Bozen-Bolzano</p>
+            </div>
           </li>
         </ol>
-      </div>
-    </section>
+      </section>
 
-    <section id="education">
-      <div class="container">
-        <h2>Education</h2>
-        <ol class="timeline">
-          <li>
-            <p class="period">2023 – 2025</p>
-            <h3>Master's degree, Software Engineering &amp; IoT</h3>
-            <p>FH Technikum Wien. Graduated with distinction (110/110).</p>
-          </li>
-          <li>
-            <p class="period">2019 – 2022</p>
-            <h3>Bachelor's degree, Computer Science</h3>
-            <p>Free University of Bozen-Bolzano</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="posts">
-      <div class="container">
-        <h2>From my LinkedIn</h2>
-        <p>Excerpts from my posts.</p>
+      <section id="posts" aria-labelledby="posts-title">
+        <h2 id="posts-title" class="label">From my LinkedIn</h2>
         <div class="slideshow" role="region" aria-roledescription="carousel" aria-label="LinkedIn posts">
           <div class="slides" tabindex="0">
-            <article class="card slide" aria-label="Post 1 of 6">
-              <p class="period"><time datetime="2026">2026</time></p>
+            <article class="slide" aria-label="Post 1 of 6">
+              <p class="when"><time datetime="2026">2026</time></p>
               <h3>Claude Code in Action</h3>
               <p>I recently completed the Claude Code in Action course and received my certificate. 🎉</p>
               <p>The course helped me deepen my understanding of how skills, MCP servers, and sub-agents work together with an LLM to build more capable AI agents.</p>
               <p>I’ve also been experimenting with keeping the context short but complete by creating specialized sub-agents that focus on specific tasks and equipping them with the right skills and MCP integrations.</p>
             </article>
-            <article class="card slide" aria-label="Post 2 of 6">
-              <p class="period"><time datetime="2025">2025</time></p>
+            <article class="slide" aria-label="Post 2 of 6">
+              <p class="when"><time datetime="2025">2025</time></p>
               <h3>Global Day of Coderetreat 2025</h3>
               <p>This weekend, I participated in the Global Day of Coderetreat (GDCR 2025). It was a full day dedicated to coding, learning, and connecting.</p>
               <p>The focus of the event was Test-Driven Development (TDD), and our main challenge was to implement Conway’s Game of Life. Throughout the day, we tackled the same problem in multiple sessions. Each session had a different constraint designed to make us think in new ways.</p>
               <p>During development with TDD, I was amazed how many logical errors and edge cases I was able to catch before they were able to sneak into my code as bugs 🐛</p>
             </article>
-            <article class="card slide" aria-label="Post 3 of 6">
-              <p class="period"><time datetime="2025">2025</time></p>
+            <article class="slide" aria-label="Post 3 of 6">
+              <p class="when"><time datetime="2025">2025</time></p>
               <h3>A renewed spark for programming</h3>
               <p>I didn’t realize how much a good environment could change how one can feel about programming. A combination of learning many new things, having a room to experiment, and being encouraged and supported by coworkers has brought back a spark for programming in me.</p>
               <p>Right now, I’m building an AI agent inside my expense-tracking app. Managing the workflow of reading receipts, categorizing them, and storing them, using local LLMs.</p>
             </article>
-            <article class="card slide" aria-label="Post 4 of 6">
-              <p class="period"><time datetime="2025">2025</time></p>
+            <article class="slide" aria-label="Post 4 of 6">
+              <p class="when"><time datetime="2025">2025</time></p>
               <h3>Completing my Master’s degree</h3>
               <p>Over the past two years, I had the opportunity to broaden my horizons in the field of software development, learn new technologies, and sharpen the skills I already had. It’s been a rewarding journey filled with growth and learning.</p>
               <p>Along the way I made friendships, collaborated with talented colleagues, and enjoyed the university experience.</p>
             </article>
-            <article class="card slide" aria-label="Post 5 of 6">
-              <p class="period"><time datetime="2025">2025</time></p>
+            <article class="slide" aria-label="Post 5 of 6">
+              <p class="when"><time datetime="2025">2025</time></p>
               <h3>Code Crafts Conference, Vienna</h3>
               <p>In May, I had the fantastic opportunity to attend the Code Crafts Conference in Vienna, and I have to say it was inspiring!</p>
               <p>I particularly enjoyed chatting with professionals from various companies, learning about their daily workflows and experiences.</p>
             </article>
-            <article class="card slide" aria-label="Post 6 of 6">
-              <p class="period"><time datetime="2023">2023</time></p>
+            <article class="slide" aria-label="Post 6 of 6">
+              <p class="when"><time datetime="2023">2023</time></p>
               <h3>A Rust side project</h3>
               <p>I’m sharing my recent project, which started as a simple CLI tool as an idea and developed into a full-stack application.</p>
               <p>This project was meant to exercise the programming language Rust, which has become one of my favorite programming languages recently.</p>
             </article>
           </div>
-          <div class="slide-controls js-only">
-            <button type="button" data-slide="-1">Previous</button>
-            <span class="slide-count" role="status">1 / 6</span>
-            <button type="button" data-slide="1">Next</button>
+          <div class="slide-controls">
+            <a class="more-link" href="https://www.linkedin.com/in/simon-gschnell-a6738b19a/recent-activity/all/">All posts on LinkedIn <span aria-hidden="true">↗</span></a>
+            <div class="slide-nav js-only">
+              <span class="slide-count" role="status">1 / 6</span>
+              <button type="button" class="round" data-slide="-1" aria-label="Previous post">←</button>
+              <button type="button" class="round" data-slide="1" aria-label="Next post">→</button>
+            </div>
           </div>
         </div>
-        <p><a href="https://www.linkedin.com/in/simon-gschnell-a6738b19a/recent-activity/all/">See my activity on LinkedIn</a></p>
-      </div>
-    </section>
+      </section>
 
-    <section id="contact">
-      <div class="container">
-        <h2>Contact</h2>
-        <p>Want to talk about a role, a project or an idea? Email is the best way to reach me.</p>
-        <a class="email" href="mailto:simongschnell@gmail.com">simongschnell@gmail.com</a>
-        <div class="actions">
-          <a class="button" href="https://github.com/SimonGschnell">GitHub</a>
-          <a class="button" href="https://www.linkedin.com/in/simon-gschnell-a6738b19a/">LinkedIn</a>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="label">Contact</h2>
+        <p class="invite">Have a role, a project or an idea? Let's talk.</p>
+        <p class="hint">Email is the best way to reach me.</p>
+        <div class="mail">
+          <a class="mail-address" href="mailto:simongschnell@gmail.com">simongschnell@gmail.com</a>
+          <button type="button" class="copy js-only" data-copy="simongschnell@gmail.com">Copy</button>
         </div>
-      </div>
-    </section>
-  </main>
+        <ul class="links links-row">
+          <li><a href="https://github.com/SimonGschnell">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/simon-gschnell-a6738b19a/">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Simon Gschnell</p>
-    </div>
-  </footer>
+      <footer class="footer">
+        <p>&copy; <span id="year">2026</span> Simon Gschnell. Built with plain HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>

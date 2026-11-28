@@ -7,9 +7,10 @@ A static page built with plain HTML, CSS and JavaScript. There is no build step.
 | Path | Purpose |
 | --- | --- |
 | `index.html` | All page content |
-| `css/styles.css` | Layout and light/dark colours |
-| `js/main.js` | Theme toggle, mobile menu, project filter, post slideshow, active nav link, footer year |
-| `assets/` | Favicon and any images |
+| `css/styles.css` | Layout, colours and type (dark theme only) |
+| `js/main.js` | Project filter, post slideshow, copy-email button, active section in the side navigation, pointer light, contour-line background, footer year |
+| `assets/` | Photos, favicon and the link-preview image |
+| `assets/fonts/` | Self-hosted fonts: Bricolage Grotesque, Inter and JetBrains Mono (SIL Open Font License), so visitors' browsers never contact Google |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Editing
