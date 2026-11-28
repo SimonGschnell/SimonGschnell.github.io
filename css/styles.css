@@ -91,13 +91,30 @@ button:hover, .button:hover { border-color: var(--accent); }
 
 /* Sections */
 section { padding-block: 4rem; scroll-margin-top: 4rem; border-bottom: 1px solid var(--border); }
-.hero { padding-block: 6rem; }
+.hero { padding-block: 4rem; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); align-items: center; gap: 3rem; }
+.portrait { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
 .eyebrow { font-family: var(--mono); color: var(--accent); margin-bottom: 0.5rem; }
 .role { font-size: 1.4rem; color: var(--muted); }
 .lead { font-size: 1.15rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .button { display: inline-block; text-decoration: none; padding: 0.65rem 1.2rem; }
 .button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* Main contact */
+.email {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius);
+  padding: 0.8rem 1.4rem;
+  font: 700 clamp(1.05rem, 4.5vw, 1.5rem) var(--mono);
+  text-decoration: none;
+}
+.email:hover { text-decoration: underline; }
+.email:focus-visible { outline-color: var(--text); }
 
 /* Cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
@@ -112,7 +129,8 @@ section { padding-block: 4rem; scroll-margin-top: 4rem; border-bottom: 1px solid
 .wide { grid-column: 1 / -1; }
 /* The full-width card flows into two text columns when there is room. */
 .wide p { max-width: none; columns: 24rem 2; column-gap: 2.5rem; }
-.reading-title { margin-top: 2rem; }
+.reading-title, .subheading { margin-top: 2rem; }
+.featured { grid-column: 1 / -1; }
 .project { display: flex; flex-direction: column; }
 .project a { margin-top: auto; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1rem; }
@@ -162,7 +180,9 @@ section { padding-block: 4rem; scroll-margin-top: 4rem; border-bottom: 1px solid
   .js .nav-toggle { display: inline-block; }
   .js .site-nav { display: none; order: 1; width: 100%; flex-direction: column; gap: 0.5rem; }
   .js .site-nav.open { display: flex; }
-  .hero { padding-block: 3.5rem; }
+  .hero { padding-block: 2.5rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .portrait { order: -1; max-width: 14rem; }
   .stack { grid-template-columns: 1fr; gap: 0.4rem; }
   .stack dd { margin-bottom: 0.75rem; }
 }

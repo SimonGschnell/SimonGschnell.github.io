@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simon Gschnell | Software Engineer</title>
   <meta name="description" content="Portfolio of Simon Gschnell, software engineer in Austria: projects, skills, experience and education.">
+  <!-- Link preview shown by LinkedIn, chat apps and others. Addresses must be absolute. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://simongschnell.github.io/">
+  <meta property="og:title" content="Simon Gschnell | Software Engineer">
+  <meta property="og:description" content="Portfolio of Simon Gschnell, software engineer in Austria: projects, skills, experience and education.">
+  <meta property="og:image" content="https://simongschnell.github.io/assets/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Simon Gschnell on a mountain top at sunset">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script>
@@ -39,7 +49,8 @@
 
   <main id="main">
     <section id="top" class="hero">
-      <div class="container">
+      <div class="container hero-inner">
+        <div>
         <p class="eyebrow">Hello, I'm</p>
         <h1>Simon Gschnell</h1>
         <p class="role">Software Engineer</p>
@@ -48,6 +59,9 @@
           <a class="button primary" href="#projects">View my projects</a>
           <a class="button" href="#contact">Get in touch</a>
         </div>
+        </div>
+        <img class="portrait" src="assets/simon-gschnell.jpg" width="720" height="900"
+             alt="Simon Gschnell on a mountain top above a lake and valley at sunset">
       </div>
     </section>
 
@@ -57,6 +71,12 @@
         <p>I'm a software engineer with six years of development experience, a bachelor's degree in Computer Science and a master's degree in Software Engineering &amp; IoT. I was born in South Tyrol and now live in Austria.</p>
         <p>I adapt quickly to new roles and unfamiliar tech stacks. I believe in continuous learning, so I keep sharpening my skills through side projects and practice.</p>
         <p>I do my best work in a collaborative team where people share ideas and help each other, and I love discussing technical topics and debating which technical direction to take. To me, communication is the hardest part of software engineering, so I bring many soft skills to the table and work on my communication whenever I can. With AI, writing precise specifications matters more than ever, and good team communication is at the core of that.</p>
+        <h3 class="subheading">Spoken languages</h3>
+        <ul class="tags">
+          <li>German (fluent)</li>
+          <li>Italian (fluent)</li>
+          <li>English (fluent)</li>
+        </ul>
       </div>
     </section>
 
@@ -130,6 +150,18 @@
         <p id="filter-status" class="visually-hidden" role="status"></p>
 
         <div class="grid">
+          <article class="card project featured" data-tags="csharp">
+            <h3>Agentic Expense Tracker</h3>
+            <p>An ASP.NET Core API that turns a photo of a receipt into recorded expenses. My own agent library lets a model, served through Ollama, read the receipt and call tools that save the expense and its items.</p>
+            <ul class="tags">
+              <li>C#</li>
+              <li>.NET 8</li>
+              <li>Ollama</li>
+              <li>Entity Framework Core</li>
+              <li>xUnit</li>
+            </ul>
+            <a href="https://github.com/SimonGschnell/AgenticExpenseTracker" aria-label="View code for Agentic Expense Tracker">View code</a>
+          </article>
           <article class="card project" data-tags="csharp">
             <h3>Consistent Hashing</h3>
             <p>A consistent hashing ring for horizontally scaled cache servers, using virtual nodes. A demo measures how evenly keys spread and how many move when a server is added.</p>
@@ -187,6 +219,7 @@
               <li>AI champion for the team: driving its AI-first transformation, introducing agentic development and AI in pull request reviews, and sharing knowledge.</li>
               <li>Worked on an MCP server for an internal application, designing tools that agents can use with little friction.</li>
               <li>Helped shape the data flow of the reporting microservice, refactored its components and held a learning hour on event-driven architecture.</li>
+              <li>Added commit identifiers to Docker images and built an AI workflow showing whether each repository is in sync with what's deployed, after outdated services made errors in the dev environment hard to trace. This made pipeline problems visible, led to faster fixes and reduced time lost to debugging.</li>
             </ul>
           </li>
           <li>
@@ -265,33 +298,39 @@
         <div class="slideshow" role="region" aria-roledescription="carousel" aria-label="LinkedIn posts">
           <div class="slides" tabindex="0">
             <article class="card slide" aria-label="Post 1 of 6">
+              <p class="period"><time datetime="2026">2026</time></p>
               <h3>Claude Code in Action</h3>
               <p>I recently completed the Claude Code in Action course and received my certificate. 🎉</p>
               <p>The course helped me deepen my understanding of how skills, MCP servers, and sub-agents work together with an LLM to build more capable AI agents.</p>
               <p>I’ve also been experimenting with keeping the context short but complete by creating specialized sub-agents that focus on specific tasks and equipping them with the right skills and MCP integrations.</p>
             </article>
             <article class="card slide" aria-label="Post 2 of 6">
+              <p class="period"><time datetime="2025">2025</time></p>
               <h3>Global Day of Coderetreat 2025</h3>
               <p>This weekend, I participated in the Global Day of Coderetreat (GDCR 2025). It was a full day dedicated to coding, learning, and connecting.</p>
               <p>The focus of the event was Test-Driven Development (TDD), and our main challenge was to implement Conway’s Game of Life. Throughout the day, we tackled the same problem in multiple sessions. Each session had a different constraint designed to make us think in new ways.</p>
               <p>During development with TDD, I was amazed how many logical errors and edge cases I was able to catch before they were able to sneak into my code as bugs 🐛</p>
             </article>
             <article class="card slide" aria-label="Post 3 of 6">
+              <p class="period"><time datetime="2025">2025</time></p>
               <h3>A renewed spark for programming</h3>
               <p>I didn’t realize how much a good environment could change how one can feel about programming. A combination of learning many new things, having a room to experiment, and being encouraged and supported by coworkers has brought back a spark for programming in me.</p>
               <p>Right now, I’m building an AI agent inside my expense-tracking app. Managing the workflow of reading receipts, categorizing them, and storing them, using local LLMs.</p>
             </article>
             <article class="card slide" aria-label="Post 4 of 6">
+              <p class="period"><time datetime="2025">2025</time></p>
               <h3>Completing my Master’s degree</h3>
               <p>Over the past two years, I had the opportunity to broaden my horizons in the field of software development, learn new technologies, and sharpen the skills I already had. It’s been a rewarding journey filled with growth and learning.</p>
               <p>Along the way I made friendships, collaborated with talented colleagues, and enjoyed the university experience.</p>
             </article>
             <article class="card slide" aria-label="Post 5 of 6">
+              <p class="period"><time datetime="2025">2025</time></p>
               <h3>Code Crafts Conference, Vienna</h3>
               <p>In May, I had the fantastic opportunity to attend the Code Crafts Conference in Vienna, and I have to say it was inspiring!</p>
               <p>I particularly enjoyed chatting with professionals from various companies, learning about their daily workflows and experiences.</p>
             </article>
             <article class="card slide" aria-label="Post 6 of 6">
+              <p class="period"><time datetime="2023">2023</time></p>
               <h3>A Rust side project</h3>
               <p>I’m sharing my recent project, which started as a simple CLI tool as an idea and developed into a full-stack application.</p>
               <p>This project was meant to exercise the programming language Rust, which has become one of my favorite programming languages recently.</p>
@@ -310,9 +349,10 @@
     <section id="contact">
       <div class="container">
         <h2>Contact</h2>
-        <p>Want to talk about a role, a project or an idea? Get in touch.</p>
+        <p>Want to talk about a role, a project or an idea? Email is the best way to reach me.</p>
+        <a class="email" href="mailto:simongschnell@gmail.com">simongschnell@gmail.com</a>
         <div class="actions">
-          <a class="button primary" href="https://github.com/SimonGschnell">GitHub</a>
+          <a class="button" href="https://github.com/SimonGschnell">GitHub</a>
           <a class="button" href="https://www.linkedin.com/in/simon-gschnell-a6738b19a/">LinkedIn</a>
         </div>
       </div>
