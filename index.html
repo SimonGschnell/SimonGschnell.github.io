@@ -20,17 +20,16 @@
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=6">
   <script>
     // Runs before the page paints, so script-only controls do not jump in late.
     document.documentElement.classList.add("js");
   </script>
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <canvas class="topo" aria-hidden="true"></canvas>
-  <div class="spotlight" aria-hidden="true"></div>
 
   <div class="shell">
     <!-- Left: who I am and where to go. Stays in view on wide screens. -->
@@ -49,14 +48,57 @@
         <p class="role">Software Engineer at Tricentis</p>
         <p class="tagline">Six years of building software. I pick up new tech stacks quickly and do my best work with a team that talks things through.</p>
 
-        <nav class="toc" aria-label="Sections">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#posts">Posts</a>
-          <a href="#contact">Contact</a>
+        <!-- The sections as waypoints on a trail up a mountain; the page's top is the valley, Contact is the summit -->
+        <nav class="toc ascent" aria-label="Sections">
+          <svg class="massif" viewBox="0 0 320 250" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="stop-rock"/>
+                <stop offset="1" class="stop-night"/>
+              </linearGradient>
+              <radialGradient id="alpenglow" cx="0.3" cy="0.05" r="0.75">
+                <stop offset="0" class="stop-glow" stop-opacity="0.32"/>
+                <stop offset="1" class="stop-glow" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="massif-clip"><path d="M0 250V206L22 188L38 193L60 150L74 156L96 92L108 70L118 22L132 58L142 52L160 104L172 98L192 150L212 212V250Z"/></clipPath>
+            </defs>
+            <path class="back-range" d="M0 250V176L24 150L40 160L66 124L84 136L100 118L128 158L150 148L212 216V250Z"/>
+            <path class="rock" d="M0 250V206L22 188L38 193L60 150L74 156L96 92L108 70L118 22L132 58L142 52L160 104L172 98L192 150L212 212V250Z"/>
+            <g clip-path="url(#massif-clip)">
+              <rect width="320" height="250" fill="url(#alpenglow)"/>
+              <path class="shade" d="M118 22L124 92L150 150L168 250H212V212L192 150L172 98L160 104L142 52L132 58Z"/>
+              <g class="contours">
+                <path d="M-10 236C40 228 90 240 140 232S230 230 250 236"/>
+                <path d="M-10 214C30 204 80 216 130 206S210 200 240 210"/>
+                <path d="M10 188C50 178 90 190 130 180S190 172 220 184"/>
+                <path d="M40 160C70 152 100 162 130 152S180 146 210 156"/>
+                <path d="M60 132C85 126 105 134 130 126S170 120 190 128"/>
+                <path d="M80 104C95 98 115 106 132 98S158 92 170 100"/>
+                <path d="M96 78C105 74 115 80 126 74S140 70 150 76"/>
+              </g>
+              <path class="snow" d="M107 72L118 22L133 59L127 55L123 65L118 55L113 67Z"/>
+              <path class="snow snow-thin" d="M137 56L142 52L151 77L145 71Z"/>
+            </g>
+            <path class="ridge" pathLength="1" d="M0 206L22 188L38 193L60 150L74 156L96 92L108 70L118 22L132 58L142 52L160 104L172 98L192 150L212 212"/>
+            <polyline class="trail" points="178 250 150 228 62 196 150 164 100 134 138 100 126 68 118 26"/>
+            <polyline class="trail-done" points="178 250 150 228 62 196 150 164 100 134 138 100 126 68 118 26"/>
+            <g class="flag">
+              <path class="pole" d="M118 22V5"/>
+              <path class="pennant" d="M118 5L131 8.5L118 12Z"/>
+            </g>
+            <g class="hiker js-only" transform="translate(150 228)">
+              <circle class="halo" r="8"/>
+              <circle r="3.2"/>
+            </g>
+          </svg>
+          <a href="#about" style="--x: 46.875; --y: 91.2">About</a>
+          <a href="#experience" style="--x: 19.375; --y: 78.4">Experience</a>
+          <a href="#projects" style="--x: 46.875; --y: 65.6">Projects</a>
+          <a href="#skills" style="--x: 31.25; --y: 53.6">Skills</a>
+          <a href="#education" style="--x: 43.125; --y: 40">Education</a>
+          <a href="#posts" style="--x: 39.375; --y: 27.2">Posts</a>
+          <a href="#contact" style="--x: 36.875; --y: 10.4">Contact</a>
+          <p class="ascent-meter js-only" aria-hidden="true">Ascent <span>0%</span></p>
         </nav>
       </div>
 

@@ -84,15 +84,11 @@ html:not(.js) .js-only { display: none !important; }
 }
 .skip-link:focus { top: 1rem; }
 
-/* Background layers: contour lines and a soft light that follows the pointer */
+/* Background layer: contour lines */
 .topo {
   position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
   -webkit-mask-image: radial-gradient(120% 90% at 15% 20%, #000 20%, transparent 75%);
   mask-image: radial-gradient(120% 90% at 15% 20%, #000 20%, transparent 75%);
-}
-.spotlight {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(560px circle at var(--x, -999px) var(--y, -999px), rgb(244 166 132 / 0.07), transparent 70%);
 }
 
 /* Page frame */
@@ -134,19 +130,68 @@ h1 {
 .role { margin-top: 1rem; font: 500 var(--step-1)/1.4 var(--display); color: var(--snow); }
 .tagline { margin-top: 1rem; max-width: 30ch; }
 
-.toc { display: grid; justify-items: start; gap: 0.15rem; margin-top: 2.5rem; }
+/* Navigation as a mountain: each section is a waypoint on the trail, Contact is the summit.
+   Waypoints are placed in percent of a 320 x 250 drawing, so labels and drawing stay aligned at any size. */
+.ascent {
+  position: relative; margin-top: 2.5rem;
+  width: min(100%, 22rem, max(15rem, (100vh - 42rem) * 1.28), max(15rem, (100dvh - 42rem) * 1.28));
+  aspect-ratio: 320 / 250;
+}
+.massif { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stop-rock { stop-color: var(--ridge-hi); }
+.stop-night { stop-color: var(--night); stop-opacity: 0; }
+.stop-glow { stop-color: var(--glow); }
+.back-range { fill: var(--sage-deep); opacity: 0.22; }
+.rock { fill: url(#rock); }
+.shade { fill: var(--night); opacity: 0.4; }
+.contours path { fill: none; stroke: var(--sage); stroke-width: 0.7; opacity: 0.22; }
+.snow { fill: var(--snow); opacity: 0.85; }
+.snow-thin { opacity: 0.5; }
+.ridge { fill: none; stroke: var(--snow); stroke-width: 1.1; stroke-linejoin: round; opacity: 0.55; }
+.trail, .trail-done { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail { stroke: var(--mist); stroke-width: 1; stroke-dasharray: 1.5 3.5; opacity: 0.55; }
+.trail-done { stroke: var(--glow); stroke-width: 1.8; stroke-dasharray: 0 10000; }
+.pole { stroke: var(--snow); stroke-width: 1; opacity: 0.7; }
+.pennant { fill: var(--sage); transform-box: fill-box; transform-origin: left center; transition: fill 0.4s var(--ease); }
+.ascent.summited .pennant { fill: var(--glow); }
+.hiker { fill: var(--glow); }
+.hiker .halo { opacity: 0.22; transform-box: fill-box; transform-origin: center; }
+
 .toc a {
-  display: flex; align-items: center; gap: 1rem; padding-block: 0.4rem;
-  font: 600 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist);
-  transition: color 0.2s var(--ease);
+  position: absolute; z-index: 1;
+  left: calc(var(--x) * 1%); right: 0; top: calc(var(--y) * 1%);
+  transform: translateY(-50%);
+  display: flex; align-items: center; height: 1.5rem;
+  /* text starts in a column at 70% of the drawing */
+  padding-left: calc((70 - var(--x)) * 1%);
+  font: 600 0.7rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  color: var(--mist); transition: color 0.2s var(--ease);
 }
+/* leader line from the waypoint to the label */
 .toc a::before {
-  content: ""; width: 2rem; height: 1px; background: currentColor;
-  transition: width 0.25s var(--ease), background-color 0.25s var(--ease);
+  content: ""; position: absolute; left: 7px; top: 50%; height: 1px;
+  width: calc((68 - var(--x)) / (100 - var(--x)) * 100% - 7px);
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px);
+  opacity: 0.4; transition: opacity 0.2s var(--ease);
 }
-.toc a:hover, .toc a[aria-current="true"] { color: var(--snow); }
-.toc a:hover::before { width: 3.5rem; }
-.toc a[aria-current="true"]::before { width: 4rem; background: var(--glow); }
+/* the waypoint itself */
+.toc a::after {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 7px; height: 7px; border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--night); border: 1.5px solid var(--mist);
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.toc a:hover { color: var(--snow); }
+.toc a:hover::before { opacity: 0.85; }
+.toc a.reached::after { background: var(--sage); border-color: var(--sage); }
+.toc a[aria-current="true"] { color: var(--snow); }
+.toc a[aria-current="true"]::before { background: var(--glow); opacity: 0.9; height: 1px; }
+.toc a[aria-current="true"]::after { background: var(--glow); border-color: var(--glow); box-shadow: 0 0 0 4px rgb(244 166 132 / 0.2); }
+.ascent-meter {
+  position: absolute; left: 0; top: calc(100% + 0.6rem);
+  font: 500 0.68rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist);
+}
+.ascent-meter span { color: var(--glow); font-variant-numeric: tabular-nums; }
 
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font: 500 0.85rem/1.5 var(--mono); }
 .links a { color: var(--mist); transition: color 0.2s; }
@@ -272,7 +317,7 @@ section { scroll-margin-top: 2rem; margin-bottom: clamp(5rem, 10vw, 8rem); }
 .sub { font: 600 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); margin-bottom: 1rem; }
 .books { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .books li {
-  font: italic 500 0.95rem/1.2 var(--display); color: var(--snow);
+  font: 500 0.95rem/1.2 var(--display); color: var(--snow);
   padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: 8px;
   border-left: 3px solid var(--sage);
 }
@@ -336,6 +381,15 @@ section { scroll-margin-top: 2rem; margin-bottom: clamp(5rem, 10vw, 8rem); }
   .links { animation-delay: 0.3s; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* the ridge line draws itself once, then the flag waves gently and the hiker breathes */
+  .ridge { stroke-dasharray: 1; animation: draw-ridge 1.8s 0.3s var(--ease) both; }
+  .pennant { animation: wave 2.6s ease-in-out infinite; }
+  .hiker .halo { animation: breathe 2.4s ease-in-out infinite; }
+}
+@keyframes draw-ridge { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wave { 50% { transform: skewY(6deg) scaleX(0.9); } }
+@keyframes breathe { 50% { transform: scale(1.45); opacity: 0.08; } }
 
 /* Narrower screens: one column, the panel becomes the opening */
 @media (max-width: 64rem) {

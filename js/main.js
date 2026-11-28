@@ -1,7 +1,5 @@
 // All content lives in the HTML. This script only adds conveniences and the background.
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 // Project filter
 const filterButtons = document.querySelectorAll("[data-filter]");
 const projects = document.querySelectorAll(".project");
@@ -82,36 +80,72 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   });
 });
 
-// Highlight the section in view in the side navigation
-const navLinks = document.querySelectorAll(".toc a");
+// The side navigation is a trail up a mountain: scrolling down the page climbs it
+const ascent = document.querySelector(".ascent");
+if (ascent) {
+  const navLinks = [...ascent.querySelectorAll("a")];
+  const sections = navLinks.map((link) => document.querySelector(link.hash));
+  const trailDone = ascent.querySelector(".trail-done");
+  const hiker = ascent.querySelector(".hiker");
+  const meter = ascent.querySelector(".ascent-meter span");
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach((link) => {
-        if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      });
-    });
-  },
-  // A thin band across the upper middle of the screen decides which section is current.
-  { rootMargin: "-35% 0px -60% 0px" }
-);
+  // Trail corners in the drawing's units: the start at the foot, then one per section
+  const points = trailDone.getAttribute("points").trim().split(/\s+/).map(Number)
+    .reduce((pairs, n, i, all) => (i % 2 ? pairs : [...pairs, [n, all[i + 1]]]), []);
+  const lengths = [0];
+  for (let i = 1; i < points.length; i++) {
+    const [x1, y1] = points[i - 1];
+    const [x2, y2] = points[i];
+    lengths.push(lengths[i - 1] + Math.hypot(x2 - x1, y2 - y1));
+  }
+  const total = lengths[lengths.length - 1];
+  const last = navLinks.length - 1;
 
-document.querySelectorAll("main section").forEach((section) => observer.observe(section));
+  // Where we are: 0 at About, 1 at Experience, ... last at Contact, with fractions in between
+  function progress() {
+    const root = document.documentElement;
+    if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) return last;
+    const line = window.scrollY + window.innerHeight * 0.35;
+    const tops = sections.map((section) => section.getBoundingClientRect().top + window.scrollY);
+    // At the very top of the page the hiker stands at the first waypoint
+    tops[0] = Math.max(tops[0], window.innerHeight * 0.35);
+    for (let i = last; i >= 0; i--) {
+      if (line < tops[i]) continue;
+      if (i === last) return last;
+      return i + (line - tops[i]) / (tops[i + 1] - tops[i]);
+    }
+    return 0;
+  }
 
-// A soft light that follows the mouse
-const spotlight = document.querySelector(".spotlight");
-if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
   let frame = 0;
-  window.addEventListener("pointermove", (event) => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      spotlight.style.setProperty("--x", `${event.clientX}px`);
-      spotlight.style.setProperty("--y", `${event.clientY}px`);
+  function climb() {
+    frame = 0;
+    const p = progress();
+    // Trail corner 0 is the foot, corner i + 1 is section i
+    const q = Math.min(p + 1, points.length - 1);
+    const i = Math.min(Math.floor(q), points.length - 2);
+    const f = q - i;
+    const [x1, y1] = points[i];
+    const [x2, y2] = points[i + 1];
+    const walked = lengths[i] + f * (lengths[i + 1] - lengths[i]);
+
+    trailDone.style.strokeDasharray = `${walked} ${total}`;
+    hiker.setAttribute("transform", `translate(${x1 + (x2 - x1) * f} ${y1 + (y2 - y1) * f})`);
+
+    const current = Math.max(0, Math.min(last, Math.floor(p + 0.001)));
+    navLinks.forEach((link, index) => {
+      link.classList.toggle("reached", index < current);
+      if (index === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
     });
-  });
+    ascent.classList.toggle("summited", current === last);
+    meter.textContent = `${Math.round((Math.max(0, p) / last) * 100)}%`;
+  }
+
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(climb); };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  climb();
 }
 
 // Contour lines, like a topographic map, drawn once per screen size
