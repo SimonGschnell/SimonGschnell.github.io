@@ -153,7 +153,7 @@ function drawContours() {
     const index = n % 5 === 0;
     ctx.beginPath();
     ctx.lineWidth = index ? 1.1 : 0.7;
-    ctx.strokeStyle = index ? "rgba(244, 166, 132, 0.16)" : "rgba(147, 160, 184, 0.10)";
+    ctx.strokeStyle = index ? "rgba(244, 166, 132, 0.16)" : "rgba(143, 184, 169, 0.09)";
 
     for (let j = 0; j < rows - 1; j++) {
       for (let i = 0; i < cols - 1; i++) {
@@ -196,6 +196,3 @@ window.addEventListener("resize", () => {
     drawContours();
   }, 200);
 });
-
-// Footer year
-document.querySelector("#year").textContent = new Date().getFullYear();
