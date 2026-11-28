@@ -219,7 +219,7 @@ section { scroll-margin-top: 2rem; margin-bottom: clamp(5rem, 10vw, 8rem); }
   transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
 .filters button:hover, .copy:hover, .round:hover { color: var(--snow); border-color: var(--mist); }
-.filters button[aria-pressed="true"] { background: var(--glow); border-color: var(--glow); color: var(--on-glow); }
+.filters button[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: var(--on-sage); }
 
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .project {
@@ -231,24 +231,26 @@ section { scroll-margin-top: 2rem; margin-bottom: clamp(5rem, 10vw, 8rem); }
 .project.featured {
   grid-column: 1 / -1;
   background:
-    radial-gradient(120% 140% at 100% 0%, rgb(244 166 132 / 0.14), transparent 55%),
-    radial-gradient(90% 120% at 0% 100%, rgb(143 184 169 / 0.1), transparent 60%),
+    radial-gradient(120% 140% at 100% 0%, rgb(143 184 169 / 0.16), transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgb(143 184 169 / 0.06), transparent 60%),
     var(--ridge);
 }
 .project.featured h3 { font-size: var(--step-3); }
 .project.featured > p:not(.kicker) { font-size: var(--step-1); color: var(--snow); max-width: 52ch; }
-.kicker { font: 600 0.68rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--glow); margin-bottom: 0.8rem; }
+.kicker { font: 600 0.68rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.8rem; }
 .project h3 { font: 700 var(--step-2)/1.2 var(--display); letter-spacing: -0.015em; margin-bottom: 0.6rem; }
 .project h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.arrow { display: inline-block; color: var(--glow); transition: transform 0.25s var(--ease); }
+.arrow { display: inline-block; color: var(--sage); transition: transform 0.25s var(--ease); }
 .project .tags { margin-top: auto; padding-top: 1.25rem; }
-.project:hover { transform: translateY(-3px); border-color: rgb(244 166 132 / 0.45); background-color: var(--ridge-hi); }
+.project:hover { transform: translateY(-3px); border-color: rgb(143 184 169 / 0.5); background-color: var(--ridge-hi); }
 .project:hover .arrow { transform: translate(3px, -3px); }
-.project:has(a:focus-visible) { outline: 2px solid var(--glow); outline-offset: 3px; }
+.project:has(a:focus-visible) { outline: 2px solid var(--sage); outline-offset: 3px; }
 .project a:focus-visible { outline: none; }
 .more { margin-top: 1.5rem; }
 .more a, .more-link { font: 500 0.85rem/1.4 var(--mono); color: var(--snow); border-bottom: 1px solid var(--glow); padding-bottom: 2px; }
 .more a:hover, .more-link:hover { color: var(--glow); }
+#projects .more a { border-bottom-color: var(--sage); }
+#projects .more a:hover { color: var(--sage); }
 
 /* Skills */
 .stack { margin: 0; border-top: 1px solid var(--line); }
